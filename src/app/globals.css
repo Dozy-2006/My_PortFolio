@@ -178,11 +178,16 @@ body {
     display: none !important;
   }
 
+  /* Set base font size to fit exactly on A4 and avoid overflow to page 2/3 */
+  html {
+    font-size: 13px !important;
+  }
+
   /* Style body to act as the canvas sheet container (forced light mode) */
   body {
     background-color: #f3f4f6 !important; /* soft gray background */
     color: #111827 !important; /* dark slate text */
-    padding: 12mm !important; /* clean margins around the card */
+    padding: 10mm !important; /* clean margins around the card */
     margin: 0 !important;
     width: 210mm !important;
     height: 297mm !important;
@@ -190,6 +195,7 @@ body {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
+    overflow: hidden !important; /* strictly bound to exactly 1 sheet */
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -241,6 +247,44 @@ body {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     page-break-inside: avoid !important;
+  }
+
+  /* Force exact light mode color variables for the whole sheet content */
+  #resume-sheet {
+    --foreground: #111827 !important;
+    --text-muted: #4b5563 !important;
+    --accent: #2563eb !important;
+    --card-border: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Enforce clean layout mapping and prevent collapsing on print */
+  #resume-sheet div.flex-col.sm\:flex-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+  }
+
+  #resume-sheet .grid {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 2rem !important;
+  }
+
+  #resume-sheet .grid > .md\:col-span-8 {
+    grid-column: span 8 / span 8 !important;
+  }
+
+  #resume-sheet .grid > .md\:col-span-4 {
+    grid-column: span 4 / span 4 !important;
+  }
+
+  #resume-sheet .sm\:text-right {
+    text-align: right !important;
+  }
+
+  #resume-sheet .justify-end {
+    justify-content: flex-end !important;
   }
 
   /* Ensure all nested elements print cleanly using exact light-theme web styles */
