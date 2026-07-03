@@ -110,7 +110,7 @@ export default function Timeline() {
                 </span>
 
                 <p className="text-sm sm:text-base text-text-muted leading-relaxed mt-2">
-                  Specialized major in <strong className="text-foreground/90 font-semibold">Artificial Intelligence & Data Science</strong> (till 5th Semester). Strong foundations in machine learning algorithms, deep learning models, advanced probability theories, mathematical analysis, and relational and NoSQL database schemas.
+                  Pursuing a Bachelor's degree in <strong className="text-foreground/90 font-semibold">Artificial Intelligence and Data Science</strong> with a strong foundation in machine learning, data structures, algorithms, and database management. Gained practical experience in full-stack web development using Node.js, Express.js, HTML, CSS, SQL, MongoDB, and RESTful APIs through academic projects and hands-on development. Continuously enhancing problem-solving and software engineering skills while preparing for a career as a <strong className="text-foreground/90 font-semibold">Full Stack Developer</strong>.
                 </p>
               </div>
             </motion.div>
