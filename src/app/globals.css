@@ -163,6 +163,7 @@ body {
 
 @media print {
   /* Hide all non-resume sections completely to remove them from layout flow */
+  header,
   nav, 
   footer, 
   button[aria-label="Scroll to top"], 
