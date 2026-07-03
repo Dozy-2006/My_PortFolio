@@ -158,7 +158,7 @@ body {
 /* Print styles to isolate and print only the HTML Resume sheet */
 @page {
   size: A4;
-  margin: 10mm;
+  margin: 0;
 }
 
 @media print {
@@ -178,23 +178,32 @@ body {
     display: none !important;
   }
 
-  /* Reset body backgrounds and margins for printing */
+  /* Style body to act as the canvas sheet container (forced light mode) */
   body {
-    background-color: #ffffff !important;
-    color: var(--foreground) !important;
-    padding: 0 !important;
+    background-color: #f3f4f6 !important; /* soft gray background */
+    color: #111827 !important; /* dark slate text */
+    padding: 12mm !important; /* clean margins around the card */
     margin: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Reset resume component container to remove margins/padding */
   #resume {
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
     background: transparent !important;
     width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
   }
 
   /* Hide resume section header (the CV title and print/download buttons) */
@@ -205,35 +214,63 @@ body {
   #resume > div {
     max-width: 100% !important;
     width: 100% !important;
+    height: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
   }
 
-  /* Style the resume sheet to occupy full print page and look exactly like the card */
+  /* Style the resume sheet card to match the web card exactly */
   #resume-sheet {
-    position: relative !important;
     visibility: visible !important;
     display: block !important;
-    background-color: var(--card-bg) !important;
-    border: 1px solid var(--card-border) !important;
+    background-color: #ffffff !important; /* pure white background */
+    border: 1px solid rgba(0, 0, 0, 0.08) !important; /* subtle border */
     border-radius: 24px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06) !important; /* nice drop shadow */
     padding: 2.5rem !important; /* well-proportioned padding for print */
-    margin: 0 auto !important;
+    margin: 0 !important;
     width: 100% !important;
-    max-width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
     transform: none !important;
     animation: none !important;
+    position: relative !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     page-break-inside: avoid !important;
   }
 
-  /* Ensure all nested elements print cleanly using their exact web styles */
+  /* Ensure all nested elements print cleanly using exact light-theme web styles */
   #resume-sheet * {
     visibility: visible !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  /* Enforce clean high-contrast light mode colors for text, titles, links, and borders */
+  #resume-sheet h3, 
+  #resume-sheet h4, 
+  #resume-sheet h5, 
+  #resume-sheet strong {
+    color: #111827 !important;
+  }
+
+  #resume-sheet p, 
+  #resume-sheet span, 
+  #resume-sheet li {
+    color: #4b5563 !important; /* slate-600 */
+  }
+
+  #resume-sheet .text-accent,
+  #resume-sheet a {
+    color: #2563eb !important; /* blue-600 */
+  }
+
+  #resume-sheet .border-card-border {
+    border-color: rgba(0, 0, 0, 0.08) !important;
   }
 
   /* Show the accent decoration circular background corner */
