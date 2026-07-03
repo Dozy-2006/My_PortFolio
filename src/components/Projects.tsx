@@ -32,7 +32,7 @@ const projects = [
       "Inventory Prediction: ML-driven tracking of drug sales to predict stock depletion cycles.",
       "XGBoost Forecasting: Tabular modeling for quarterly demand predictions.",
     ],
-    challenges: "Handling highly skewed, noisy OCR invoice text with varying layouts. We solved this by implementing localized image preprocessing (OpenCV bilateral filtering) and regex coordinate mapping, improving field extraction accuracy from 62% to 94%.",
+    challenges: "Handling highly skewed, noisy OCR invoice text with varying layouts. We solved this by implementing localized image preprocessing (OpenCV bilateral filtering) and regex coordinate mapping, improving field extraction accuracy from 87% to 94%.",
     technologies: ["Python", "Flask", "PostgreSQL", "Redis", "OpenCV", "XGBoost"],
     github: "https://github.com/Dozy-2006/project-pharm",
     demo: "#",
@@ -165,7 +165,7 @@ export default function Projects() {
   return (
     <section id="projects" className="py-24 px-6 relative bg-background border-t border-card-border">
       <div className="max-w-7xl mx-auto">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="flex flex-col">
@@ -180,11 +180,10 @@ export default function Projects() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                  filter === cat
-                    ? "bg-accent text-white shadow-md shadow-accent/15"
-                    : "text-text-muted hover:text-foreground"
-                }`}
+                className={`px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all cursor-pointer ${filter === cat
+                  ? "bg-accent text-white shadow-md shadow-accent/15"
+                  : "text-text-muted hover:text-foreground"
+                  }`}
               >
                 {cat}
               </button>
