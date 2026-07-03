@@ -38,15 +38,13 @@ export default function Resume() {
             </button>
 
             {/* View PDF */}
-            <a
-              href="/Resume_FS.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={handlePrint}
               className="px-4 h-9 rounded-xl bg-accent text-white flex items-center gap-2 hover:bg-accent/90 transition-all text-xs font-semibold cursor-pointer"
             >
               <Download size={14} />
               Download PDF
-            </a>
+            </button>
           </div>
         </div>
 
