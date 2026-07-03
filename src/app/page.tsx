@@ -46,7 +46,7 @@ export default function Home() {
             <span>Built with Next.js, React & Tailwind CSS</span>
             <span>•</span>
             <a
-              href="https://github.com/Dozy-2006/PortFolio"
+              href="https://github.com/Dozy-2006/My_PortFolio"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-accent transition-colors"

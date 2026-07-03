@@ -12,7 +12,7 @@ export default function Resume() {
   return (
     <section id="resume" className="py-24 px-6 relative bg-background border-t border-card-border overflow-hidden">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="flex flex-col">
@@ -65,7 +65,7 @@ export default function Resume() {
             <div>
               <h3 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">Prakash G</h3>
               <p className="text-accent font-mono text-sm font-bold tracking-wider mt-1 uppercase">Aspiring Backend Developer</p>
-              
+
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-text-muted">
                 <span>Phone: 824-897-1416</span>
                 <span>Email: pp683095@gmail.com</span>
@@ -81,10 +81,10 @@ export default function Resume() {
 
           {/* Resume Body */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mt-8">
-            
+
             {/* Left Main details column (8 cols) */}
             <div className="md:col-span-8 flex flex-col gap-8">
-              
+
               {/* Objective */}
               <div>
                 <h4 className="font-bold text-sm uppercase tracking-widest text-foreground font-mono mb-3 border-b border-card-border pb-1">Career Objective</h4>
@@ -96,7 +96,7 @@ export default function Resume() {
               {/* Mini Projects */}
               <div>
                 <h4 className="font-bold text-sm uppercase tracking-widest text-foreground font-mono mb-3 border-b border-card-border pb-1">Academic Projects</h4>
-                
+
                 <div className="flex flex-col gap-6">
                   <div>
                     <h5 className="font-semibold text-foreground text-base">PharmOptima (Pharmacy ERP)</h5>
@@ -141,7 +141,7 @@ export default function Resume() {
 
             {/* Right Sidebar details column (4 cols) */}
             <div className="md:col-span-4 flex flex-col gap-8">
-              
+
               {/* Technical skills */}
               <div>
                 <h4 className="font-bold text-sm uppercase tracking-widest text-foreground font-mono mb-3 border-b border-card-border pb-1">Technical Skills</h4>
