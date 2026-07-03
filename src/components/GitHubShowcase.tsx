@@ -13,13 +13,13 @@ const generateContributions = () => {
   for (let w = 0; w < weeks; w++) {
     const week = [];
     for (let d = 0; d < days; d++) {
-      // Random activity level: 0 (none), 1 (light), 2 (medium), 3 (high), 4 (heavy)
-      const rand = Math.random();
+      // Deterministic pseudo-random pattern based on coordinates
+      const val = (w * 3 + d * 5) % 11;
       let level = 0;
-      if (rand > 0.85) level = 4;
-      else if (rand > 0.65) level = 3;
-      else if (rand > 0.45) level = 2;
-      else if (rand > 0.2) level = 1;
+      if (val === 10) level = 4;
+      else if (val >= 8) level = 3;
+      else if (val >= 5) level = 2;
+      else if (val >= 2) level = 1;
 
       week.push(level);
     }
@@ -74,7 +74,7 @@ export default function GitHubShowcase() {
                 {contributionGrid.map((week, wIdx) => (
                   <div key={wIdx} className="flex flex-col gap-[3px]">
                     {week.map((level, dIdx) => {
-                      const commits = level === 0 ? 0 : level * 2 + Math.floor(Math.random() * 2);
+                      const commits = level === 0 ? 0 : level * 2 + ((wIdx + dIdx) % 2);
                       return (
                         <div
                           key={dIdx}

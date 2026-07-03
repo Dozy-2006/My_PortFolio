@@ -156,33 +156,90 @@ body {
 }
 
 /* Print styles to isolate and print only the HTML Resume sheet */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
 @media print {
-  body * {
-    visibility: hidden;
+  /* Hide all non-resume sections completely to remove them from layout flow */
+  nav, 
+  footer, 
+  button[aria-label="Scroll to top"], 
+  #home, 
+  #about, 
+  #skills, 
+  #projects, 
+  #experience, 
+  #education, 
+  #certifications, 
+  #github, 
+  #contact {
+    display: none !important;
   }
-  #resume-sheet, #resume-sheet * {
-    visibility: visible;
+
+  /* Reset body backgrounds and margins for printing */
+  body {
+    background-color: #ffffff !important;
+    color: var(--foreground) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  #resume-sheet {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
+
+  /* Reset resume component container to remove margins/padding */
+  #resume {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+  }
+
+  /* Hide resume section header (the CV title and print/download buttons) */
+  #resume > div > div:first-child {
+    display: none !important;
+  }
+
+  #resume > div {
+    max-width: 100% !important;
+    width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: none !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    box-shadow: none !important;
   }
-  /* Force clean high-contrast black on white text on printing */
+
+  /* Style the resume sheet to occupy full print page and look exactly like the card */
+  #resume-sheet {
+    position: relative !important;
+    visibility: visible !important;
+    display: block !important;
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    padding: 2.5rem !important; /* well-proportioned padding for print */
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+    animation: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Ensure all nested elements print cleanly using their exact web styles */
   #resume-sheet * {
-    color: #000000 !important;
-    background-color: transparent !important;
-    border-color: #d4d4d8 !important;
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  /* Remove decoration glow on printing */
+
+  /* Show the accent decoration circular background corner */
   #resume-sheet .absolute {
-    display: none !important;
+    display: block !important;
+    visibility: visible !important;
+    background-color: rgba(59, 130, 246, 0.08) !important; /* blue tint decoration */
   }
 }
